@@ -1,3 +1,16 @@
+## v0.21.1
+### December 5, 2026
+
+* update opentelemetry
+* VAULT-52851: chore: ceil dependencies to Vault Enterprise
+* VAULT-52851: chore: upgrade direct dependencies
+* VAULT-52851: build: upgrade Go version to 1.26.11
+* [1.19] dep updates (#387)
+* VAULT-52851: bump cap to v0.15.0 to drop go-jose v3 (#384)
+* Vault 1.19.x plugin dep upgrade (#314)
+* Update path_login.go (#311)
+* Log Warning When Kubernetes Role Does not Have an Audience (#301) (#304)
+
 ## v0.25.2
 
 ## What's Changed
