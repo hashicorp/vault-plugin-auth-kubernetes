@@ -217,10 +217,12 @@ func jwtSign(header string, payload string, privateKey *ecdsa.PrivateKey) string
 	if err != nil {
 		panic(err)
 	}
-	rBytes := r.Bytes()
-	sBytes := s.Bytes()
-	rBytes = append(rBytes, sBytes...)
-	sig64 := strings.ReplaceAll(base64.URLEncoding.EncodeToString(rBytes), "=", "")
+	// ES256 signatures are R and S as fixed-width 32-byte values (RFC 7518
+	// section 3.4). big.Int.Bytes drops leading zeros, so pad both.
+	sig := make([]byte, 64)
+	r.FillBytes(sig[:32])
+	s.FillBytes(sig[32:])
+	sig64 := strings.ReplaceAll(base64.URLEncoding.EncodeToString(sig), "=", "")
 	return toSign + "." + sig64
 }
 
